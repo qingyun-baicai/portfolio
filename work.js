@@ -46,6 +46,23 @@ for(const id of ids){
     card.onclick=()=>{try{sessionStorage.setItem('workReturn',JSON.stringify({url:card.href,target:'index.html#'+card.id,y:scrollY}));}catch{}};
   }
 }
+// Pair adjacent covers by their natural widths at a common height.
+const mobileCards = [...workGrid.children];
+const bird = mobileCards.find(card => card.dataset.project === 'garden');
+const rebirth = mobileCards.find(card => card.dataset.project === 'glass');
+if (bird && rebirth) {
+  mobileCards.splice(mobileCards.indexOf(bird), 1);
+  mobileCards.splice(mobileCards.indexOf(rebirth), 0, bird);
+}
+for (let i = 0; i < mobileCards.length; i += 2) {
+  const pair = mobileCards.slice(i, i + 2);
+  const ratios = pair.map(card => Number(card.style.getPropertyValue('--ratio')));
+  const total = ratios.reduce((sum, ratio) => sum + ratio, 0);
+  pair.forEach((card, j) => {
+    card.style.setProperty('--mobile-order', i + j);
+    card.style.setProperty('--row-share', ratios[j] / total);
+  });
+}
 function updateWorkLanguage() {
   for (const link of workIndex.children) {
     link.textContent = projectTitle(gallery.find(item => item.id === link.dataset.project));

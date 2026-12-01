@@ -200,7 +200,7 @@ function draw(now){
    const turn=clamp((t-1750-i*14)/1420);
    const a=-Math.PI/2-slot*2*Math.PI/opening.length-turn*3.4;
    const ratio=gallery[i].width/gallery[i].height;
-   const finalWidth=Math.min(widthLimit,heightLimit*ratio);
+   const finalWidth=Math.min(widthLimit,heightLimit*ratio) * (gallery[i].id === 'milk' ? .78 : 1);
    tile.style.width=(openingWidth+(finalWidth-openingWidth)*spread)+'px';
    tile.style.height=(openingWidth*9/16+(finalWidth/ratio-openingWidth*9/16)*spread)+'px';
    const r=radius*(1-turn*turn)*(1-spread);

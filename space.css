@@ -328,11 +328,9 @@ html.orbit-active{overflow-y:hidden}
   #space .tile:is(:hover,:focus-visible) img { scale:1 }
 }
 @media (max-width:700px) {
-  #grid { display:flex; flex-wrap:wrap; align-items:flex-start; gap:24px 10px; --row-height:min(30.5vw,174px) }
-  #grid a { width:calc(var(--ratio) * var(--row-height)); flex:none; order:1 }
-  #grid a img { height:var(--row-height); width:100%; object-fit:contain }
-  #grid a:nth-child(-n+4) { order:0 }
-  #grid a[data-project="garden"] { order:0 }
+  #grid { display:flex; flex-wrap:wrap; align-items:flex-start; gap:24px 10px }
+  #grid a { width:calc((100% - 10.2px) * var(--row-share)); flex:none; order:var(--mobile-order) }
+  #grid a img { display:block; width:100%; height:auto; max-height:none }
   #boards.landscape-series { display:flex; flex-wrap:wrap; align-items:flex-start; gap:8px }
   #boards.landscape-series img { height:75vw; width:auto }
   #boards.landscape-series img:last-child { height:auto; width:100%; margin:0 }
