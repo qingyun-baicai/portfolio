@@ -10,6 +10,14 @@ document.querySelector('#intro').textContent=description;
 const cover=document.querySelector('#cover');
 cover.src=item.src;cover.alt=imageDescription(item);
 const boards=document.querySelector('#boards');
+if (item.id === 'milk') {
+  cover.src = 'assets/gallery/milk-archive-full.jpg';
+  cover.alt = chinese ? '浅蓝色背景上重复排列的手绘牛奶包装' : 'Hand-drawn milk packaging repeated on a pale blue ground';
+  const date = document.querySelector('#date');
+  date.hidden = false;
+  date.textContent = chinese ? '壁纸设计 · UAL Art Shop 投稿 · 2026' : 'Wallpaper Design · UAL Art Shop Submission · 2026';
+  boards.hidden = true;
+}
 const chinesePages = { garden:4, 'growing-room':5, pendant:3, courtyard:3, reading:5, threshold:6 };
 const localizedBoards = chinese && item.id in chinesePages;
 const pages = localizedBoards ? chinesePages[item.id] : count;
@@ -125,7 +133,7 @@ if (chinese) {
   document.title = title + ' · 陈清云';
   if (chineseIntros[item.id]) translatePortfolio('#intro', chineseIntros[item.id]);
   translatePortfolio('#back','返回');
-  translatePortfolio('#date','2023年7–9月');
+  if (item.id === 'terminal') translatePortfolio('#date','2023年7–9月');
   translatePortfolio('.kunming-stream h2','高端商业店面','旅客卫生间');
   translatePortfolio('.kunming-stream p','入选方案以连续的发光檐板串联国际出发区的高端商业店面。','卫生间方案研究涵盖布局、照明及以昆明为灵感的瓷砖图案。实习结束时，团队仍在比较材料选项。');
   translatePortfolio('.installation-studies figcaption','细沙落在塑料薄膜上的声音 · 装置现场录音');

@@ -13,6 +13,7 @@ const chineseTitles = {
   threshold:'秩序的刻度', courtyard:'冥想乐园', 'growing-room':'Peckham 社区再生计划', reading:'秘密花园'
 };
 const chineseIntros = {
+  milk:'《Milk Archive》将 UAL Art Shop 位于 Millbank 的店铺想象成一座英国牛奶包装档案馆。我参考历史资料，手绘不同时期的奶瓶、奶壶和纸盒，将它们并排编入循环重复的壁纸图案。',
   threshold:'项目以对强迫症症状的深入研究为基础，将不同的强迫行为归纳为四类，并转化为相应的空间设计策略。参观者通过与空间互动，逐步理解强迫症的内在逻辑，以及这种逻辑如何驱动外在行为。',
   kunming:'我参与昆明机场国际出发区的空间优化，研究商业店面的照明与造型，并为旅客卫生间绘制布局、比较饰面方案。',
   pendant:'我们五人小组为 Yogarise Peckham 瑜伽工作室设计了一款结合绿植与氛围照明的陶瓷花器。我负责花器的造型和功能设计，并参与材料测试、绘图与客户访谈。',

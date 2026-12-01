@@ -75,9 +75,11 @@ const gallery = [
     "src": "assets/gallery/10.jpg",
     "width": 2200,
     "height": 1238
-  }
+  },
+  {id:'milk', name:'Milk Archive', src:'assets/gallery/milk-archive.jpg', width:480, height:645}
 ];
 const cases={
+  milk:['Milk Archive',0,'Milk Archive imagines the UAL Art Shop’s Millbank location as a fictional archive of British milk packaging. Drawn by hand from historical references, bottles, jugs and cartons from different eras sit side by side in a repeating wallpaper pattern.'],
   threshold:['The Corrective Measures',6,'Drawing on in-depth research into the symptoms of obsessive-compulsive disorder (OCD), this spatial intervention translates patterns of compulsive behaviour into four design categories. By interacting with the space, visitors can explore the internal logic of OCD and how it shapes the behaviours they see.'],
   pendant:['Three in One',4,'At Yogarise Peckham, our five-person team explored ways to bring greenery and ambient light into the studio. I developed the ceramic planter’s form and uses, and contributed to material tests, drawings and client interviews.'],
   garden:['Bird Forest',4,'At Ladywell Fields in London, this proposal uses a raised path, bird refuges and observation points to let visitors encounter urban wildlife while leaving room for nesting and foraging.'],
@@ -100,4 +102,4 @@ function imageDescription(item) {
   };
   return descriptions[item.id] || item.name;
 }
-const workOrder = [0, 1, 9, 2, 3, 4, 5, 6, 7, 8, 10];
+const workOrder = [0, 1, 9, 2, 3, 4, 5, 6, 7, 8, 10, 11];

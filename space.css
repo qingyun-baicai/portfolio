@@ -311,3 +311,30 @@ html.orbit-active{overflow-y:hidden}
  .opening-words { display:none }
  #preview #enter { bottom:calc(5vh + 24px) }
 }
+
+.mobile-signature { display:none }
+@media (max-width:700px) and (orientation:portrait) {
+  #space { --signature-top:6px; --signature-unit:1vw }
+  #space h1 { left:4vw; width:92vw }
+  #space h1 a { display:block; height:32vw }
+  #space h1 a b { display:none }
+  .mobile-signature { display:block; width:100%; height:100%; overflow:visible }
+  #language { top:calc(var(--signature-top) + 34vw); right:4vw }
+}
+@media (hover:none), (pointer:coarse), (max-width:700px) {
+  #pointer, #space h1 a span, .tile:focus-visible::after { display:none }
+  #space h1 a { touch-action:pan-y }
+  #space .tile { overflow:hidden; contain:paint; backface-visibility:hidden }
+  #space .tile:is(:hover,:focus-visible) img { scale:1 }
+}
+@media (max-width:700px) {
+  #grid { display:flex; flex-wrap:wrap; align-items:flex-start; gap:24px 10px; --row-height:min(30.5vw,174px) }
+  #grid a { width:calc(var(--ratio) * var(--row-height)); flex:none; order:1 }
+  #grid a img { height:var(--row-height); width:100%; object-fit:contain }
+  #grid a:nth-child(-n+4) { order:0 }
+  #grid a[data-project="garden"] { order:0 }
+  #boards.landscape-series { display:flex; flex-wrap:wrap; align-items:flex-start; gap:8px }
+  #boards.landscape-series img { height:75vw; width:auto }
+  #boards.landscape-series img:last-child { height:auto; width:100%; margin:0 }
+}
+#boards[hidden] { display:none }

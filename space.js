@@ -2,6 +2,7 @@ const space=document.querySelector('#space'), orbit=document.querySelector('#orb
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const dialog=document.querySelector('#preview'),large=document.querySelector('#large');
 const disciplines = {
+  milk:['Wallpaper Design','壁纸设计'],
   pendant:['Product Design','产品设计'], glass:['Installation Design','装置设计'],
   threshold:['Spatial Investigation','空间研究'], garden:['Landscape Design · Spatial Investigation','景观设计 · 空间研究'],
   terminal:['Architectural Design','建筑设计'], kunming:['Architectural Design','建筑设计'],
@@ -88,7 +89,7 @@ view.onclick=e=>{
   work.scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
   work.querySelector('h2').focus({preventScroll:true});
 };
-space.onpointerdown=e=>{if(e.target.closest('#workEdge'))return;drag=[e.clientX,e.clientY];dragged=false};
+space.onpointerdown=e=>{if(e.target.closest('#workEdge') || (e.pointerType==='touch' && !e.target.closest('#orbit')))return;drag=[e.clientX,e.clientY];dragged=false};
 space.onpointermove=e=>{
   if(!drag)return;
   const dx=e.clientX-drag[0],dy=e.clientY-drag[1];
@@ -205,7 +206,7 @@ function draw(now){
    const r=radius*(1-turn*turn)*(1-spread);
    const x=r*Math.cos(a)+spread*radius*ring*Math.cos(theta)*projection;
    const y=r*Math.sin(a)+spread*radius*(latitude*Math.cos(pitch)-depth*Math.sin(pitch))*projection;
-   tile.style.transform='translate(-50%,-50%) translate('+x+'px,'+y+'px) scale('+(1+spread*(projection-1))+')';
+   tile.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,0) scale('+(1+spread*(projection-1))+')';
    tile.style.zIndex=spread?Math.round(110+z*100):i+1;
    tile.style.opacity=slot<0?spread:clamp((t-620-slot*115)/210);
  });
