@@ -1,0 +1,66 @@
+.columns {
+  background:#111;color:#f5f5f5;display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1fr);
+  gap:7vw;padding:8vh 4vw 10vh;
+}
+.columns aside {position:sticky;top:6vh;align-self:start;max-width:49ch}
+.eyebrow {font-size:13px;margin:0 0 22px}
+#about-name,#reach h2,.chapters h2 {font-weight:500;letter-spacing:-.055em;line-height:1.05}
+#about-name {font-size:clamp(40px,4.8vw,78px);margin:0 0 28px}
+.lead {font-size:clamp(18px,1.55vw,23px);line-height:1.45;margin:0 0 28px}
+.columns aside h3 {font-weight:500;font-size:14px;margin:18px 0 4px}
+.columns aside h3+p {font-size:15px;color:#c6c6c6;line-height:1.48;margin:0}
+.chapters nav {display:flex;gap:10px 20px;flex-wrap:wrap;font-size:14px;padding-bottom:25px}
+.chapters a,#reach a,#reach button {text-underline-offset:.24em}
+.chapters section {border-top:1px solid #484848;padding:30px 0 44px;scroll-margin-top:24px}
+.chapters h2 {font-size:clamp(30px,3vw,48px);margin:0 0 30px}
+.chapters small {display:block;color:#bdbdbd;margin-top:30px}
+.chapters h3 {font-size:21px;line-height:1.22;font-weight:500;margin:7px 0}
+.chapters p {max-width:54ch;font-size:16px;line-height:1.5;margin:6px 0}
+.chapters section>a {display:inline-block;margin-top:9px}
+#reach {background:var(--space-paper);color:var(--space-ink);min-height:93svh;padding:9vh 4vw 4vh;display:flex;flex-direction:column;align-items:flex-start}
+#reach h2 {font-size:clamp(44px,6.5vw,110px);margin:0 0 6vh}
+#reach div {display:grid;justify-items:start;gap:7px;margin-bottom:24px}
+#reach div a {font-size:clamp(21px,3vw,48px);letter-spacing:-.04em;overflow-wrap:anywhere}
+#reach button {cursor:pointer;background:transparent;color:inherit;border:0;font:inherit;text-decoration:underline;padding:8px 0}
+#reach .footer-line {display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;margin-top:auto;padding-top:24px;font-size:14px}
+#reach [role=status] {font-size:14px}
+#reach:has(.success) [role=status] {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:740px){.columns{display:block;padding:48px 6vw}.columns aside{position:static}.chapters{margin-top:44px}#reach{padding-inline:6vw}}
+@media(max-height:580px){.columns aside{position:static}}
+#about-name{font-size:clamp(42px,3.8vw,56px)}
+.lead{font-size:18px;max-width:44ch}
+.chapters h2{font-size:30px;letter-spacing:-.045em}
+.columns aside nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:24px;font-size:13px}
+.columns aside nav a{text-decoration:none}
+.columns aside nav a:is(:hover,:focus-visible,[aria-current]){text-decoration:underline;text-underline-offset:4px}
+#about{position:relative;z-index:1;padding-bottom:4vh}
+@media(min-width:741px) and (min-height:600px) and (prefers-reduced-motion:no-preference){
+  #space,#work{position:relative;z-index:1}
+  #reach{position:sticky;bottom:0;height:58svh;min-height:0;padding-top:clamp(24px,4vh,44px)}
+  #reach h2{font-size:clamp(64px,8vw,124px)}
+}
+@media(max-height:690px){.columns aside{position:static}}
+.chapters h2{font-size:clamp(30px,2.5vw,36px)}
+.chapters small{font-size:13px}
+#internships .employer{font-size:14px;color:#bdbdbd;margin:3px 0 12px}
+#internships h3 a{text-decoration-thickness:1px;text-decoration-color:#888}
+@media(prefers-reduced-motion:no-preference){
+  #top>#space{position:sticky;top:0;z-index:0}
+  #space h1{translate:0 var(--title-lift,0px)}
+  #top>#work{position:relative;z-index:1}
+}
+#copyFeedback{position:fixed;inset:0;z-index:20;background:rgb(45 45 45/.36);display:grid;place-items:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}
+#copyFeedback.shown{opacity:1;visibility:visible;transition-delay:0s}
+#copyFeedback span{display:grid;justify-items:center;gap:9px;background:#fff;color:#111;padding:18px 24px;border-radius:8px;font-size:14px}
+#copyFeedback i{display:grid;place-items:center;width:36px;height:36px;background:#161616;border-radius:50%}
+#copyFeedback i::after{content:"";width:8px;height:15px;border:solid white;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+@media(prefers-reduced-motion:no-preference){#copyFeedback.shown i{animation:confirm-in .28s ease-out}@keyframes confirm-in{from{scale:.72;opacity:.3}to{scale:1;opacity:1}}}
+#top{position:relative;z-index:1}
+
+@media (max-width:700px) {
+  #reach { min-height:62svh; padding-block:5svh 3svh }
+}
+@media (max-width:700px) and (min-height:480px) and (prefers-reduced-motion:no-preference) {
+  #reach { position:sticky; bottom:0 }
+}
+#reach #cv { font:inherit; letter-spacing:inherit; padding:7px 0 }
