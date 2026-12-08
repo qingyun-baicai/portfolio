@@ -19,7 +19,8 @@
 .chapters section>a {display:inline-block;margin-top:9px}
 #reach {background:var(--space-paper);color:var(--space-ink);min-height:93svh;padding:9vh 4vw 4vh;display:flex;flex-direction:column;align-items:flex-start}
 #reach h2 {font-size:clamp(44px,6.5vw,110px);margin:0 0 6vh}
-#reach div {display:grid;justify-items:start;gap:7px;margin-bottom:24px}
+#reach div {display:grid;justify-items:start;gap:2px;margin-bottom:24px}
+#reach a[href^="mailto:"] {margin-bottom:16px}
 #reach div a {font-size:clamp(21px,3vw,48px);letter-spacing:-.04em;overflow-wrap:anywhere}
 #reach button {cursor:pointer;background:transparent;color:inherit;border:0;font:inherit;text-decoration:underline;padding:8px 0}
 #reach .footer-line {display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;margin-top:auto;padding-top:24px;font-size:14px}
@@ -43,7 +44,7 @@
 .chapters h2{font-size:clamp(30px,2.5vw,36px)}
 .chapters small{font-size:13px}
 #internships .employer{font-size:14px;color:#bdbdbd;margin:3px 0 12px}
-#internships h3 a{text-decoration-thickness:1px;text-decoration-color:#888}
+.chapters h3 a{text-decoration-thickness:1px;text-decoration-color:#888}
 @media(prefers-reduced-motion:no-preference){
   #top>#space{position:sticky;top:0;z-index:0}
   #space h1{translate:0 var(--title-lift,0px)}
@@ -64,3 +65,12 @@
   #reach { position:sticky; bottom:0 }
 }
 #reach #cv { font:inherit; letter-spacing:inherit; padding:7px 0 }
+
+@media (pointer:coarse) {
+  #reach button[data-copy], #reach #cv {
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    padding-block:0;
+  }
+}
